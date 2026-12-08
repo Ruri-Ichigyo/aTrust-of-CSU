@@ -1,0 +1,18 @@
+[Unit]
+Description=aTrust tunnel host routes (CSU)
+Documentation=file:/etc/atrust-vpn/tunnel-routes.conf
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/atrust-route-guard
+Restart=always
+RestartSec=5
+# No privileges beyond netlink route changes.
+AmbientCapabilities=CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
