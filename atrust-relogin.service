@@ -1,0 +1,10 @@
+[Unit]
+Description=aTrust auto re-login (user)
+Documentation=file:%h/aTrust-of-CSU/README.md
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=PATH=%h/.bun/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/aTrust-of-CSU/atrust-relogin.sh
