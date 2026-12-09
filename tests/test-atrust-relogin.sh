@@ -31,7 +31,7 @@ sandbox_setup() {
     export STATUS_FILE="$SANDBOX/status.json"
     : > "$BUN_LOG"
     status_json logout > "$STATUS_FILE"
-    printf '253112081\n' > "$ATRUST_RELOGIN_CONF/username"
+    printf '200012345\n' > "$ATRUST_RELOGIN_CONF/username"
     printf 'pw\n' > "$ATRUST_RELOGIN_CONF/password"
     chmod 600 "$ATRUST_RELOGIN_CONF/password"
 

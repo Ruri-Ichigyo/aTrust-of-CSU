@@ -28,7 +28,7 @@ sandbox_setup() {
     export STATUS_FILE="$SANDBOX/status.json"
     : > "$BUN_LOG"
     printf '{"code":0,"message":"","data":{"status":"online","data":{}}}\n' > "$STATUS_FILE"
-    printf '253112081\n' > "$ATRUST_RELOGIN_CONF/username"
+    printf '200012345\n' > "$ATRUST_RELOGIN_CONF/username"
     printf 'pw\n' > "$ATRUST_RELOGIN_CONF/password"
 
     cat > "$SANDBOX/bin/curl" <<'SHIM'
